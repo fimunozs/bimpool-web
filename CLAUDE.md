@@ -115,6 +115,22 @@ el `noindex` del `<head>`. Una URL ya conocida puede seguir apareciendo como res
 descripción. Para sacar algo que ya esté indexado, usar la retirada de URL de Search
 Console; `robots.txt` solo evita que entren nuevas.
 
+## Sección de proyectos oculta
+
+La sección **Proyectos** está oculta por decisión de Felipe (02-12-2026). Se apaga con
+`MOSTRAR_PROYECTOS` en `src/consts.js`, y con eso desaparecen las dos cosas a la vez:
+los casos de bimpool y la experiencia previa del equipo, porque `Experiencia.astro` se
+dibuja dentro de `Projects.astro`.
+
+| Dónde | Qué hace |
+|---|---|
+| `src/consts.js` → `MOSTRAR_PROYECTOS` | El interruptor. `false` = sección oculta. |
+| `src/pages/index.astro` | Solo monta `<Projects />` si el interruptor está en `true`. |
+| `src/layouts/Base.astro` | Saca el enlace «Proyectos» de `nav`, que alimenta el menú, el menú móvil y el pie. |
+
+Para volver a mostrarla basta con `MOSTRAR_PROYECTOS = true`: el código, las imágenes y
+los datos de `src/data/` quedan intactos y no hay nada más que tocar.
+
 ## Identidad visual
 
 Paleta corporativa (tokens en `src/styles/global.css`, no usar hex sueltos en componentes):

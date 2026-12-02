@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { INDEXABLE } from "../consts.js";
+import { INDEXABLE, MOSTRAR_PROYECTOS } from "../consts.js";
 
 interface Props {
   title?: string;
@@ -13,11 +13,13 @@ const {
     "Precisión en el modelo, control en la obra. Modelado, coordinación, documentación y automatización BIM para arquitectura, ingeniería y construcción, con modelos BIM conectados a inteligencia artificial mediante MCP. Santiago, Chile.",
 } = Astro.props;
 
+// El enlace a #proyectos solo existe si la sección se está mostrando: un enlace a
+// un ancla que no está en la página deja al visitante sin ir a ninguna parte.
 const nav = [
   { href: "#servicios", label: "Servicios" },
   { href: "#bim-ia", label: "BIM + IA" },
   { href: "#proceso", label: "Proceso" },
-  { href: "#proyectos", label: "Proyectos" },
+  ...(MOSTRAR_PROYECTOS ? [{ href: "#proyectos", label: "Proyectos" }] : []),
   { href: "#nosotros", label: "Nosotros" },
 ];
 ---
